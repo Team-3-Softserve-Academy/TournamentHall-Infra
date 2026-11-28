@@ -1,0 +1,13 @@
+application_name: torunament_hall
+application_repo: https://github.com/Team-3-Softserve-Academy/TournamentHall
+application_version: main
+application_directory: "/opt/{{ application_name }}"
+application_user: nobleman
+
+application_db_user: postgresql
+application_db_password: postgresql
+application_db_host: 192.168.56.253
+application_db_port: 5432
+application_db_name: tournament_db
+application_secret_key: secret
+application_jwt_sercet_key: secret

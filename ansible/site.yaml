@@ -9,3 +9,9 @@
   hosts: database
   roles:
     - postgres
+
+- name: setup application servers
+  become: true
+  hosts: application
+  roles:
+    - application

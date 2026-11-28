@@ -1,0 +1,16 @@
+[Unit]
+Description=Tournament Hall flask application
+After=network.target
+
+[Service]
+Type=simple
+User={{ application_user }}
+Group={{ application_user }}
+WorkingDirectory={{ application_directory }}
+ExecStart={{ application_directory }}/venv/bin/gunicorn -b 0.0.0.0:5000 run:app
+Restart=always
+RestartSec=5
+Environment=PYTHONPATH={{ application_directory }}
+
+[Install]
+WantedBy=multi-user.target
