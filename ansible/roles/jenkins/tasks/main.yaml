@@ -1,0 +1,32 @@
+- name: install java and git
+  ansible.builtin.apt:
+    name:
+      - "{{ jenkins_java_package }}"
+      - git
+    state: present
+    update_cache: true
+
+- name: add jenkins apt key
+  ansible.builtin.get_url:
+    url: "{{ jenkins_key_url }}"
+    dest: "{{ jenkins_keyring_path }}"
+    mode: '0644'
+    force: true
+
+- name: add jenkins apt repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by={{ jenkins_keyring_path }}] {{ jenkins_repo_url }} binary/"
+    filename: jenkins
+    state: present
+
+- name: install jenkins
+  ansible.builtin.apt:
+    name: jenkins
+    state: present
+    update_cache: true
+
+- name: ensure jenkins is running
+  ansible.builtin.systemd:
+    name: jenkins
+    state: started
+    enabled: yes

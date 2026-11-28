@@ -3,3 +3,9 @@
   hosts: web
   roles:
     - nginx
+
+- name: setup jenkins server
+  become: true
+  hosts: jenkins
+  roles:
+    - jenkins
