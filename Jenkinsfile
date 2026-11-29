@@ -14,35 +14,29 @@ pipeline {
       }
     }
 
-    stage('Check connectivity') {
+    stage('Database') {
       steps {
-        dir('ansible') {
-          ansibleAdhoc(
-            installation: 'ansible',
-            inventory: 'hosts.ini',
-            hostPattern: 'web',
-            module: 'ping',
-            credentialsId: 'ansible-ssh-key',
-            disableHostKeyChecking: true
-          )
-        }
+        script { provision('database') }
       }
     }
 
-    stage('Provision') {
+    stage('Nginx') {
       steps {
-        dir('ansible') {
-          ansiblePlaybook(
-            installation: 'ansible',
-            playbook: 'site.yaml',
-            inventory: 'hosts.ini',
-            limit: 'web',
-            credentialsId: 'ansible-ssh-key',
-            disableHostKeyChecking: true,
-            colorized: true
-          )
-        }
+        script { provision('web') }
       }
     }
+  }
+}
+
+def provision(String group) {
+  dir('ansible') {
+    ansiblePlaybook(
+      installation: 'ansible',
+      playbook: 'site.yaml',
+      inventory: 'hosts.ini',
+      limit: group,
+      credentialsId: 'ansible-ssh-key',
+      disableHostKeyChecking: true
+    )
   }
 }

@@ -8,7 +8,8 @@ Vagrant.configure("2") do |config|
     vb.memory = 512
     vb.cpus = 1
   end
-  
+
+
   config.vm.define "nginx" do |nginx|
     nginx.vm.network "private_network", ip: "192.168.56.2"
     nginx.vm.hostname = "nginx"
