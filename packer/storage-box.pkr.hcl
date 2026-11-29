@@ -39,7 +39,7 @@ build {
       "apt-get update -y",
       <<EOF
       apt-get install -y git=1:2.53.0-1ubuntu1.1 \
-                         postgresql=18+295.pgdg26.04+1 \
+                         postgresql \
                          python3-psycopg2=2.9.11-1build1 \
                          acl=2.3.2-2
       EOF
