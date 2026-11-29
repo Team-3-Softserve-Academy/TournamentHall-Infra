@@ -37,7 +37,7 @@ build {
       "set -euo pipefail",
       "apt-get update -y",
       <<EOF
-      apt-get install -y git=1:2.53.0-1ubuntu1.1 
+      apt-get install -y git=1:2.53.0-1ubuntu1.1 \
                          nginx=1.28.3-2ubuntu1.14
       EOF
     ]
