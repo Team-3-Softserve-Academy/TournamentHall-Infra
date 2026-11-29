@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SERVER_PRIVATE_IP = "192.168.56.254"
+SERVER_PRIVATE_IP="192.168.56.254"
 
 # Install Consul
 sudo apt install -y curl gnupg
