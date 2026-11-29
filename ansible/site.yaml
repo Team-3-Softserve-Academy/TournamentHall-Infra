@@ -3,3 +3,15 @@
   hosts: web
   roles:
     - nginx
+
+- name: setup database server
+  become: true
+  hosts: database
+  roles:
+    - postgres
+    
+- name: setup jenkins server
+  become: true
+  hosts: jenkins
+  roles:
+    - jenkins    
