@@ -38,10 +38,10 @@ build {
       "set -euo pipefail",
       "apt-get update -y",
       <<EOF
-      apt-get install -y git=1:2.53.0-1ubuntu1.1 \ 
-                         postgresql=19+297.pgdg26.04+1 \
+      apt-get install -y git=1:2.53.0-1ubuntu1.1 \
+                         postgresql=18+295.pgdg26.04+1 \
                          python3-psycopg2=2.9.11-1build1 \
-                         acl=2.3.2-2 
+                         acl=2.3.2-2
       EOF
     ]
   }
