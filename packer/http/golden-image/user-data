@@ -29,4 +29,13 @@ autoinstall:
                     name: "en*"
                 dhcp4: true
 
+    user-data:
+        users:
+            - name: ansible
+              plain_text_passwd: ansible
+              lock_passwd: false
+              sudo: ALL=(ALL) NOPASSWD:ALL
+              ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiObKPaRRvaoBIgl3m8NMDAVseM4FpHf0oM3Ff90aM/ denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+
     updates: security

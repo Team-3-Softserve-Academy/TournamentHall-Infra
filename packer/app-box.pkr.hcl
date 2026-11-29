@@ -29,12 +29,14 @@ build {
     vm_name              = "app"
   }
 
+  # App dependencies
   provisioner "shell" {
     inline_shebang = "/bin/bash -e"
     inline = [
       "echo 'base' | sudo -S apt-get update -y",
       <<EOF
-      echo 'base' | sudo -S apt-get install -y python3=3.14.3-0ubuntu2 \
+      echo 'base' | sudo -S apt-get install -y git=1:2.53.0-1ubuntu1.1 \
+                                               python3=3.14.3-0ubuntu2 \
                                                python3-pip=25.1.1+dfsg-1ubuntu2 \
                                                python3-venv=3.14.3-0ubuntu2
       EOF
@@ -50,6 +52,30 @@ build {
                   gunicorn==27.0.1 \
                   minio==7.2.20
       EOF
+    ]
+  }
+
+  # Consul Client
+  provisioner "shell" {
+    inline_shebang  = "/bin/bash -e"
+    execute_command = "chmod +x {{ .Path }}; {{ .Vars }} echo 'base' | sudo -S {{ .Path }}"
+    inline = [
+      "set -euo pipefail",
+      "apt-get update -y",
+      "apt-get install -y git=1:2.53.0-1ubuntu1.1 curl gnupg",
+      "mkdir -p /usr/share/keyrings",
+      "curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg",
+      <<EOF
+      CODENAME=$(. /etc/os-release && echo "$UBUNTU_CODENAME")
+      if ! curl -fsSI "https://apt.releases.hashicorp.com/dists/$${CODENAME}/Release" >/dev/null 2>&1; then
+        CODENAME="noble"
+      fi
+      echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $${CODENAME} main" \
+        > /etc/apt/sources.list.d/hashicorp.list
+      EOF
+      ,
+      "apt-get update -y",
+      "apt-get install -y consul"
     ]
   }
 
