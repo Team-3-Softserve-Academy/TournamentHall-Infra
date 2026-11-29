@@ -21,4 +21,12 @@ autoinstall:
           - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILi3umeOb4j6l0ZKB7Mm5xTIRfwT00Z/QudzR2zuVJYD roleksa404@gmail.com
         allow-pw: no
 
+    network:
+        version: 2
+        ethernets:
+            all-en:
+                match:
+                    name: "en*"
+                dhcp4: true
+
     updates: security
