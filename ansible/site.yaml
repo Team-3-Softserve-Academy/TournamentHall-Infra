@@ -2,7 +2,7 @@
   become: true
   hosts: web
   roles:
-  - nginx
+    - nginx
 
 - name: setup database server
   become: true
@@ -14,4 +14,10 @@
   become: true
   hosts: application
   roles:
-    - application
+    - application   
+    
+- name: setup jenkins server
+  become: true
+  hosts: jenkins
+  roles:
+    - jenkins 
