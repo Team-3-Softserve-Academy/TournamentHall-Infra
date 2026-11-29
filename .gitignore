@@ -1,1 +1,6 @@
 .vagrant
+*.vmdk
+*.ovf
+*.box
+*.iso
+*.log

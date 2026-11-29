@@ -16,7 +16,7 @@ source "virtualbox-iso" "base-image" {
   ssh_timeout          = "2h"
   shutdown_command     = "echo 'base' | sudo -S shutdown -P now"
   // Set 'headless' to false to launch virtual box and see configuring progress
-  headless         = "true"
+  // headless         = "true"
   vboxmanage = [
     ["modifyvm", "{{.Name}}", "--memory", "4096"],
     ["modifyvm", "{{.Name}}", "--cpus", "2"],
