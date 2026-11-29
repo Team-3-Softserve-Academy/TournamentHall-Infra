@@ -37,5 +37,12 @@ autoinstall:
               sudo: ALL=(ALL) NOPASSWD:ALL
               ssh_authorized_keys:
                   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiObKPaRRvaoBIgl3m8NMDAVseM4FpHf0oM3Ff90aM/ denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+            - name: vagrant
+              plain_test_passwd: vagrant
+              lock_passwd: false
+              sudo: ALL=(ALL) NOPASSWD:ALL
+              ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPv1Tnz3vsgcrNfqvVC36IcqqkXxoYpLwH8DsbLTPsV denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+
 
     updates: security
