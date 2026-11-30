@@ -1,0 +1,42 @@
+pipeline {
+  agent any
+
+  options {
+    disableConcurrentBuilds()
+  }
+
+  stages {
+    stage('Install collections') {
+      steps {
+        dir('ansible') {
+          sh 'ansible-galaxy collection install -r requirements.yaml'
+        }
+      }
+    }
+
+    stage('Database') {
+      steps {
+        script { provision('database') }
+      }
+    }
+
+    stage('Nginx') {
+      steps {
+        script { provision('web') }
+      }
+    }
+  }
+}
+
+def provision(String group) {
+  dir('ansible') {
+    ansiblePlaybook(
+      installation: 'ansible',
+      playbook: 'site.yaml',
+      inventory: 'hosts.ini',
+      limit: group,
+      credentialsId: 'ansible-ssh-key',
+      disableHostKeyChecking: true
+    )
+  }
+}
