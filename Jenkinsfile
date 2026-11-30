@@ -14,6 +14,12 @@ pipeline {
       }
     }
 
+    stage('Consul') {
+      steps {
+        script { provision('consul') }
+      }
+    }
+
     stage('Database') {
       steps {
         script { provision('database') }

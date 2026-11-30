@@ -1,0 +1,68 @@
+- name: install unzip package
+  ansible.builtin.apt:
+    name: unzip
+    state: present
+    update_cache: true
+  
+- name: create consul configuration directory
+  file:
+    path: "/etc/consul.d/"
+    state: directory
+
+- name: get consul binary
+  ansible.builtin.get_url:
+    url: "https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_linux_amd64.zip"
+    dest: /tmp
+
+- name: unzip consul binary
+  ansible.builtin.unarchive:
+    src: /tmp/consul_2.1.0_linux_amd64.zip
+    dest: "/usr/bin"
+    remote_src: true
+    creates: /usr/bin/consul
+
+- name: deploy consul client configuration
+  ansible.builtin.template:
+    src: client_config.j2
+    dest: "/etc/consul.d/client.hcl"
+  notify: 
+  - restart consul
+
+- name: deploy consul service paramethers
+  ansible.builtin.template:
+    src: consul_service.j2
+    dest: "/etc/consul.d/service.hcl"
+  notify: 
+  - restart consul
+
+- name: deploy consul systemd service
+  template:
+    src: consul_systemd_service.j2
+    dest: /etc/systemd/system/consul-client.service
+  notify:
+    - reload systemd
+    - restart consul
+  
+- name: restart consul
+  ansible.builtin.meta: flush_handlers
+
+- name: ensure consul is running
+  ansible.builtin.systemd:
+    name: consul-client
+    enabled: true
+    state: started
+
+- name: create resolved directory
+  ansible.builtin.file:
+    path: "/etc/systemd/resolved.conf.d"
+    state: directory
+
+- name: deploy DNS configuration
+  ansible.builtin.copy:
+    src: consul.conf
+    dest: /etc/systemd/resolved.conf.d/consul.conf
+
+- name: restart resolved
+  ansible.builtin.systemd_service:
+    name: systemd-resolved
+    state: restarted
