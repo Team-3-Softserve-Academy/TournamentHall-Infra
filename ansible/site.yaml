@@ -17,6 +17,7 @@
     - role: consul_client
       vars:
         consul_client_service_name: nginx
+    - nginx
 
 - name: setup database server
   become: true
