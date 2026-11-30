@@ -25,6 +25,12 @@ pipeline {
         script { provision('web') }
       }
     }
+
+    stage('Application') {
+      steps {
+        script { provision('application') }
+      }
+    }
   }
 }
 
