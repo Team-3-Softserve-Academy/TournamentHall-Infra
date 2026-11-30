@@ -75,7 +75,8 @@ build {
       EOF
       ,
       "apt-get update -y",
-      "apt-get install -y consul"
+      "apt-get install -y consul",
+      "cloud-init clean --logs --machine-id"
     ]
   }
 
