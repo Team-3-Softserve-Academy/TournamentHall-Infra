@@ -8,7 +8,9 @@
   become: true
   hosts: web
   roles:
-    - nginx
+    - role: consul_client
+      vars:
+        consul_client_service_name: nginx
 
 - name: setup database server
   become: true
