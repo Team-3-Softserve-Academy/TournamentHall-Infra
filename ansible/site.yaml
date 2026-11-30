@@ -4,6 +4,12 @@
   roles:
     - jenkins    
 
+- name: setup consul server
+  become: true
+  hosts: consul
+  roles:
+      - consul_server
+
 - name: setup nginx server
   become: true
   hosts: web
@@ -21,7 +27,6 @@
         consul_client_service_name: database
     - postgres
   
-
 - name: setup application servers
   become: true
   hosts: application
