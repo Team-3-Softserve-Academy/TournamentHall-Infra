@@ -61,10 +61,8 @@
   ansible.builtin.copy:
     src: consul.conf
     dest: /etc/systemd/resolved.conf.d/consul.conf
-  notify: 
-    - restart resolved
-  
-- name: restart consul-client
+
+- name: restart resolved
   ansible.builtin.systemd_service:
-    name: consul-client
+    name: systemd-resolved
     state: restarted
