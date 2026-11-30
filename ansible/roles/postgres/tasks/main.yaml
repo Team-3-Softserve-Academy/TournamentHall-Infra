@@ -1,8 +1,15 @@
-- name: install postgres and python dependencies
+- name: install postgres common dependencies
   ansible.builtin.apt:
-    name: postgresql, python3-psycopg2
+    name: postgresql-common
     state: present
     update_cache: true
+
+- name: install postgres and python dependencies
+  ansible.builtin.apt:
+    name:
+      - postgresql
+      - python3-psycopg2
+    state: present
 
 - name: ensure postgres is running
   ansible.builtin.systemd:
