@@ -63,3 +63,8 @@
     dest: /etc/systemd/resolved.conf.d/consul.conf
   notify: 
     - restart resolved
+  
+- name: restart consul-client
+  ansible.builtin.systemd_service:
+    name: consul-client
+    state: restarted
