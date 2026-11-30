@@ -18,6 +18,6 @@
   
 - name: setup application servers
   become: true
-  hosts: database
+  hosts: application
   roles:
     - application
