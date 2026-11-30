@@ -1,0 +1,76 @@
+- name: install deployment dependencies
+  ansible.builtin.apt:
+    name:
+      - git
+      - python3
+      - python3-pip
+      - python3-venv
+      - python3-dev
+      - build-essential
+      - libssl-dev
+      - libffi-dev
+    update_cache: true
+    state: present
+  
+- name: create application user
+  ansible.builtin.user:
+    name: "{{ application_user }}"
+    shell: /usr/sbin/nologin
+    create_home: false
+    state: present
+
+- name: create application directory
+  ansible.builtin.file:
+    path: "{{ application_directory }}"
+    state: directory
+    owner: "{{ application_user }}"
+    group: "{{ application_user }}"
+    mode: '0755'
+
+- name: check out application code
+  ansible.builtin.git:
+    repo: "{{ application_repo }}"
+    dest: "{{ application_directory }}"
+    version: "{{ application_version }}"
+  become_user: "{{ application_user }}"
+
+- name: create virtual environment
+  ansible.builtin.pip:
+    virtualenv: "{{ application_directory }}/venv"
+    virtualenv_command: python3 -m venv
+    name: pip
+    state: latest
+  become_user: "{{ application_user }}"
+
+- name: install application dependencies
+  ansible.builtin.pip:
+    virtualenv: "{{ application_directory }}/venv"
+    requirements: "{{ application_directory }}/requirements.txt"
+  become_user: "{{ application_user }}"
+
+- name: deploy application configuration
+  ansible.builtin.template:
+    src: application_config.j2
+    dest: "{{ application_directory }}/.env"
+    owner: "{{ application_user }}"
+    mode: '0600'
+  notify: restart application
+
+- name: run database migrations
+  ansible.builtin.command:
+    cmd: "{{ application_directory }}/venv/bin/alembic upgrade head"
+    chdir: "{{ application_directory }}"
+  register: migration_result
+  changed_when: "'Running upgrade' in migration_result.stderr"
+  run_once: true
+
+- name: create systemd service
+  ansible.builtin.template:
+    src: application_service.j2
+    dest: "/etc/systemd/system/{{ application_name }}.service"
+    mode: '0644'
+  notify:
+    - reload systemd
+    - restart application
+
+

@@ -1,0 +1,5 @@
+server     = false
+bind_addr  = "{{ ansible_host }}"
+data_dir   = "/opt/consul"
+retry_join = ["{{ consul_client_server_private_ip }}"]
+encrypt    = "{{ consul_client_gossip_key }}"
