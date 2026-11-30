@@ -1,0 +1,8 @@
+- name: restart application
+  ansible.builtin.systemd_service:
+    name: "{{ application_name }}"
+    state: restarted
+
+- name: reload systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: true
