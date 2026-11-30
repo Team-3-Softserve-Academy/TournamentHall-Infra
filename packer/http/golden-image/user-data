@@ -24,11 +24,8 @@ autoinstall:
     network:
         version: 2
         ethernets:
-            all-en:
-                match:
-                    name: "en*"
+            enp0s3:
                 dhcp4: true
-                dhcp-identifier: mac
 
     user-data:
         users:

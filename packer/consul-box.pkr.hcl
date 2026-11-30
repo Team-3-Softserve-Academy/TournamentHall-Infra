@@ -40,7 +40,7 @@ build {
       "apt-get install -y git curl gnupg",
       "mkdir -p /usr/share/keyrings",
       "curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg",
-      <<EOF
+      <<-EOF
       CODENAME=$(. /etc/os-release && echo "$UBUNTU_CODENAME")
       if ! curl -fsSI "https://apt.releases.hashicorp.com/dists/$${CODENAME}/Release" >/dev/null 2>&1; then
         CODENAME="noble"
@@ -51,6 +51,9 @@ build {
       ,
       "apt-get update -y",
       "apt-get install -y consul",
+      "truncate -s 0 /etc/machine-id",
+      "rm -f /var/lib/dbus/machine-id",
+      "ln -s /etc/machine-id /var/lib/dbus/machine-id"
     ]
   }
 

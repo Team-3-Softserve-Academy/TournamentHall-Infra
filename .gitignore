@@ -4,3 +4,4 @@
 *.box
 *.iso
 *.log
+.env

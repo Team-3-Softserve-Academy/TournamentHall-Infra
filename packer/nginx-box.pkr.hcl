@@ -40,6 +40,10 @@ build {
       apt-get install -y git=1:2.53.0-1ubuntu1.1 \
                          nginx=1.28.3-2ubuntu1.14
       EOF
+      ,
+      "truncate -s 0 /etc/machine-id",
+      "rm -f /var/lib/dbus/machine-id",
+      "ln -s /etc/machine-id /var/lib/dbus/machine-id"
     ]
   }
 

@@ -33,18 +33,19 @@ build {
   # App dependencies
   provisioner "shell" {
     inline_shebang = "/bin/bash -e"
+    execute_command = "chmod +x {{ .Path }}; {{ .Vars }} echo 'base' | sudo -S {{ .Path }}"
     inline = [
-      "echo 'base' | sudo -S apt-get update -y",
-      <<EOF
-      echo 'base' | sudo -S apt-get install -y git=1:2.53.0-1ubuntu1.1 \
-                                               python3=3.14.3-0ubuntu2 \
-                                               python3-pip=25.1.1+dfsg-1ubuntu2 \
-                                               python3-venv=3.14.3-0ubuntu2
+      "apt-get update -y",
+      <<-EOF
+      apt-get install -y git=1:2.53.0-1ubuntu1.1 \
+                         python3=3.14.3-0ubuntu2 \
+                         python3-pip=25.1.1+dfsg-1ubuntu2 \
+                         python3-venv=3.14.3-0ubuntu2
       EOF
       ,
-      "python3 -m venv venv",
-      "source venv/bin/activate",
-      <<EOF
+      "python3 -m venv /home/vagrant/venv",
+      "source /home/vagrant/venv/bin/activate",
+      <<-EOF
       pip install flask==3.1.3 \
                   flask-jwt-extended==4.7.4 \
                   sqlalchemy==2.1.9 \
@@ -53,6 +54,8 @@ build {
                   gunicorn==27.0.1 \
                   minio==7.2.20
       EOF
+      ,
+      "chown -R vagrant:vagrant /home/vagrant/venv"
     ]
   }
 
@@ -77,6 +80,9 @@ build {
       ,
       "apt-get update -y",
       "apt-get install -y consul",
+      "truncate -s 0 /etc/machine-id",
+      "rm -f /var/lib/dbus/machine-id",
+      "ln -s /etc/machine-id /var/lib/dbus/machine-id"
     ]
   }
 
