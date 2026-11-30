@@ -14,10 +14,19 @@
   become: true
   hosts: database
   roles:
+    - role: consul_client
+      vars:
+        consul_client_service_name: database
     - postgres
   
+
 - name: setup application servers
   become: true
   hosts: application
   roles:
-    - application
+    - role: consul_client
+      vars:
+        consul_client_service_name: application
+    - role: application
+      vars:
+        application_db_host: database.service.consul

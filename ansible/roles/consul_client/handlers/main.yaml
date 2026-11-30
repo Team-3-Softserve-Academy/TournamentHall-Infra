@@ -1,0 +1,14 @@
+- name: restart consul
+  ansible.builtin.systemd_service:
+    name: consul-client
+    state: restarted
+
+- name: reload systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+
+- name: restart resolved
+  ansible.builtin.systemd_service:
+    name: systemd-resolved
+    state: restarted
+  

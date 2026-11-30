@@ -1,12 +1,10 @@
-upstream tournament {
-    server 192.168.56.3:{{ nginx_forward_port }};
-    server 192.168.56.4:{{ nginx_forward_port }};
-}
-
 server {
     listen {{ nginx_listen_port }};
 
+    resolver 127.0.0.1:8600 valid=10s ipv6=off;
+
     location / {
-        proxy_pass http://tournament;
+        set $backend application.service.consul:{{ nginx_forward_port }};
+        proxy_pass http://$backend;
     }
 }

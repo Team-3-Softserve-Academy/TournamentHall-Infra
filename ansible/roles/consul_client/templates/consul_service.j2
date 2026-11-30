@@ -1,0 +1,7 @@
+service {
+  name    = "{{ consul_client_service_name }}"
+  id      = "{{ consul_client_service_name }}"
+  address = "{{ ansible_host }}"
+  port    = {{ service_port | int }}
+  tags    = ["{{ consul_client_service_name }}"]
+}
