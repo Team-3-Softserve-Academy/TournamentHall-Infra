@@ -29,7 +29,6 @@ autoinstall:
                     name: "en*"
                 dhcp4: true
                 dhcp-identifier: mac
-                optional: true
 
     user-data:
         users:
@@ -48,3 +47,15 @@ autoinstall:
 
 
     updates: security
+
+    late-commands:
+    - |
+        echo 'APT::Periodic::Update-Package-Lists "0";
+        APT::Periodic::Download-Upgradeable-Packages "0";
+        APT::Periodic::AutocleanInterval "0";
+        APT::Periodic::Unattended-Upgrade "0";' > /target/etc/apt/apt.conf.d/10periodic
+    - |
+        echo 'APT::Periodic::Update-Package-Lists "0";
+        APT::Periodic::Download-Upgradeable-Packages "0";
+        APT::Periodic::AutocleanInterval "0";
+        APT::Periodic::Unattended-Upgrade "0";' > /target/etc/apt/apt.conf.d/20auto-upgrades
