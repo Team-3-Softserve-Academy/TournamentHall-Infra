@@ -12,12 +12,12 @@ packer {
 }
 
 source "virtualbox-ovf" "golden-image" {
-  source_path          = "output-base-image/packer-base-image-1795912453.ovf"
+  source_path          = "output-base-image/golden-image.ovf"
   ssh_username         = "base"
   ssh_private_key_file = "~/.ssh/packer_key"
   ssh_timeout          = "1h"
   shutdown_command     = "echo 'base' | sudo -S shutdown -P now"
-//   headless             = "true"
+  headless             = "true"
 }
 
 
@@ -27,6 +27,7 @@ build {
   source "virtualbox-ovf.golden-image" {
     output_directory     = "output-boxes"
     vm_name              = "app"
+    
   }
 
   # App dependencies
@@ -76,7 +77,6 @@ build {
       ,
       "apt-get update -y",
       "apt-get install -y consul",
-      "cloud-init clean --logs --machine-id"
     ]
   }
 
