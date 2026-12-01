@@ -21,4 +21,38 @@ autoinstall:
           - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILi3umeOb4j6l0ZKB7Mm5xTIRfwT00Z/QudzR2zuVJYD roleksa404@gmail.com
         allow-pw: no
 
+    network:
+        version: 2
+        ethernets:
+            enp0s3:
+                dhcp4: true
+
+    user-data:
+        users:
+            - name: ansible
+              plain_text_passwd: ansible
+              lock_passwd: false
+              sudo: ALL=(ALL) NOPASSWD:ALL
+              ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiObKPaRRvaoBIgl3m8NMDAVseM4FpHf0oM3Ff90aM/ denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+            - name: vagrant
+              plain_text_passwd: vagrant
+              lock_passwd: false
+              sudo: ALL=(ALL) NOPASSWD:ALL
+              ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPv1Tnz3vsgcrNfqvVC36IcqqkXxoYpLwH8DsbLTPsV denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+
+
     updates: security
+
+    late-commands:
+    - |
+        echo 'APT::Periodic::Update-Package-Lists "0";
+        APT::Periodic::Download-Upgradeable-Packages "0";
+        APT::Periodic::AutocleanInterval "0";
+        APT::Periodic::Unattended-Upgrade "0";' > /target/etc/apt/apt.conf.d/10periodic
+    - |
+        echo 'APT::Periodic::Update-Package-Lists "0";
+        APT::Periodic::Download-Upgradeable-Packages "0";
+        APT::Periodic::AutocleanInterval "0";
+        APT::Periodic::Unattended-Upgrade "0";' > /target/etc/apt/apt.conf.d/20auto-upgrades
