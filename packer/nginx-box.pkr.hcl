@@ -37,7 +37,7 @@ build {
       "set -euo pipefail",
       "apt-get update -y",
       <<EOF
-      apt-get install -y git=1:2.53.0-1ubuntu1.1 \
+      apt-get install -y git=1:2.53.0-1ubuntu1.2 \
                          nginx=1.28.3-2ubuntu1.14
       EOF
       ,
@@ -54,7 +54,7 @@ build {
     inline = [
       "set -euo pipefail",
       "apt-get update -y",
-      "apt-get install -y git=1:2.53.0-1ubuntu1.1 curl gnupg",
+      "apt-get install -y git=1:2.53.0-1ubuntu1.2 curl gnupg",
       "mkdir -p /usr/share/keyrings",
       "curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg",
       <<EOF
@@ -70,6 +70,26 @@ build {
       "apt-get install -y consul",
     ]
   }
+
+  # Fix same ip for boxes bug
+  // provisioner "shell" {
+  //   inline_shebang = "/bin/bash -e"
+  //   execute_command = "chmod +x {{ .Path }}; {{ .Vars }} echo 'base' | sudo -S {{ .Path }}"
+  //   inline = [
+  //     <<-EOF
+  //     cat > /etc/netplan/00-installer-config.yaml << 'FILE'
+  //       network:
+  //         version: 2
+  //         ethernets:
+  //           enp0s3:
+  //             dhcp4: true
+  //       FILE
+  //     EOF
+  //     ,
+  //     "chmod 600 /etc/netplan/*.yaml",
+  //     "netplan apply"
+  //   ]
+  // }
 
   post-processors {
     post-processor "vagrant" {

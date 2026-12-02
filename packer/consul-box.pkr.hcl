@@ -37,7 +37,7 @@ build {
     inline = [
       "set -euo pipefail",
       "apt-get update -y",
-      "apt-get install -y git curl gnupg",
+      "apt-get install -y git=1:2.53.0-1ubuntu1.2 curl gnupg",
       "mkdir -p /usr/share/keyrings",
       "curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg",
       <<-EOF

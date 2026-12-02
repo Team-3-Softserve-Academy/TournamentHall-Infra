@@ -37,7 +37,7 @@ build {
     inline = [
       "apt-get update -y",
       <<-EOF
-      apt-get install -y git=1:2.53.0-1ubuntu1.1 \
+      apt-get install -y git=1:2.53.0-1ubuntu1.2 \
                          python3=3.14.3-0ubuntu2 \
                          python3-pip=25.1.1+dfsg-1ubuntu2 \
                          python3-venv=3.14.3-0ubuntu2
@@ -66,7 +66,7 @@ build {
     inline = [
       "set -euo pipefail",
       "apt-get update -y",
-      "apt-get install -y git=1:2.53.0-1ubuntu1.1 curl gnupg",
+      "apt-get install -y git=1:2.53.0-1ubuntu1.2 curl gnupg",
       "mkdir -p /usr/share/keyrings",
       "curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg",
       <<EOF
@@ -85,6 +85,25 @@ build {
       "ln -s /etc/machine-id /var/lib/dbus/machine-id"
     ]
   }
+
+  # Fix same ip for boxes bug
+  // provisioner "shell" {
+  //   inline_shebang = "/bin/bash -e"
+  //   inline = [
+  //     EOF
+  //     cat > /etc/netplan/00-installer-config.yaml << 'FILE'
+  //       network:
+  //         version: 2
+  //         ethernets:
+  //           enp0s3:
+  //             dhcp4: true
+  //       FILE
+  //     EOF
+  //     ,
+  //     "chmod 600 /etc/netplan/*.yaml",
+  //     "netplan apply"
+  //   ]
+  // }
 
   post-processors {
     post-processor "vagrant" {
