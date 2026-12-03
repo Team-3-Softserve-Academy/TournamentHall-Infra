@@ -1,0 +1,47 @@
+#cloud-config
+
+hostname: golden-image
+
+users:
+  - default
+  - name: base
+    shell: /bin/bash
+    plain_text_passwd: base
+    lock_passwd: false
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHYlbUjD9x7TtrHuNDzMAKNniUrnW2IPIZn7kHOPyYxr denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA6k1EaKBgtaB4Chuj2w63YFEAlPa54rsLi2VRdCkpK/ user@DESKTOP-VG5N1OB
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMHK2IA1qEYcQpaOXsOzuBautaBGhCn4wuZoKKkaevxP spiva@Lenovo_Ideapad
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILE12IpY8TQRFca4MMEu0U660R3+IcdM3WA/exitC/Tw damnd@harmyder
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILi3umeOb4j6l0ZKB7Mm5xTIRfwT00Z/QudzR2zuVJYD roleksa404@gmail.com
+      
+  - name: ansible
+    shell: /bin/bash
+    plain_text_passwd: ansible
+    lock_passwd: false
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICiObKPaRRvaoBIgl3m8NMDAVseM4FpHf0oM3Ff90aM/ denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+      
+  - name: aws
+    shell: /bin/bash
+    plain_text_passwd: aws
+    lock_passwd: false
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJ3lyuWkCrEu3k9yaU59z7wPt6AQuyJsWy0FPdw6wyc denys@denys-ASUS-TUF-Gaming-F15-FX506LHB-FX506LHB
+
+write_files:
+  - path: /etc/apt/apt.conf.d/10periodic
+    content: |
+      APT::Periodic::Update-Package-Lists "0";
+      APT::Periodic::Download-Upgradeable-Packages "0";
+      APT::Periodic::AutocleanInterval "0";
+      APT::Periodic::Unattended-Upgrade "0";
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "0";
+      APT::Periodic::Download-Upgradeable-Packages "0";
+      APT::Periodic::AutocleanInterval "0";
+      APT::Periodic::Unattended-Upgrade "0";
