@@ -1,26 +1,16 @@
-packer {
-  required_plugins {
-    amazon = {
-      version = ">= 1.2.8"
-      source  = "github.com/hashicorp/amazon"
-    }
-  }
-}
-
-source "amazon-ebs" "source-image" {
-  source_ami           = "ami-0c24eea790b1af317"
-  region               = "eu-north-1"
-  instance_type        = "m7i-flex.large"
-  ssh_username         = "aws"
-  ssh_private_key_file = "~/.ssh/packer_aws_key"
+source "amazon-ebs" "storage-source-image" {
+  source_ami           = "${var.source_ami}"
+  region               = "${var.region}"
+  instance_type        = "${var.instance_type}"
+  ssh_username         = "${var.ssh_username}"
+  ssh_private_key_file = "${var.ssh_private_key_file}"
   ami_name             = "storage-ami"
 }
-
 
 build {
   name = "database-build"
 
-  source "amazon-ebs.source-image" {
+  source "amazon-ebs.storage-source-image" {
     name = "database"
   }
 
