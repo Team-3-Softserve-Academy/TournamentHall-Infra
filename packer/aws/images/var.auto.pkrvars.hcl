@@ -1,0 +1,5 @@
+source_ami="ami-0c24eea790b1af317"
+region="us-east-1"
+instance_type="c7i-flex.large"
+ssh_username="aws"
+ssh_private_key_file="~/.ssh/packer_aws_key"

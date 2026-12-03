@@ -8,13 +8,13 @@ packer {
 }
 
 source "amazon-ebs" "base-image" {
-  region               = "eu-north-1"
-  instance_type        = "m7i-flex.large"
-  source_ami           = "ami-029f62a8ff7987fd8"
-  ssh_username         = "aws"
-  ssh_private_key_file = "~/.ssh/packer_aws_key"
+  region               = "${var.region}"
+  instance_type        = "${var.instance_type}"
+  source_ami           = "${var.source_ami}"
+  ssh_username         = "${var.ssh_username}"
+  ssh_private_key_file = "${var.ssh_private_key_file}"
   ami_name             = "golden-image"
-  user_data_file       = "packer/aws/http/golden-image/user-data"
+  user_data_file       = "packer/aws/golden-image/http/user-data"
 }
 
 build {
