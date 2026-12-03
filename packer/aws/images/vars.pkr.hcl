@@ -1,6 +1,6 @@
 variable "source_ami" {
   type    = string
-  default = "ami-029f62a8ff7987fd8"
+  default = "none"
 }
 
 variable "region" {
