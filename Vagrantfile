@@ -39,16 +39,4 @@ Vagrant.configure("2") do |config|
     consul.vm.hostname = "consul"
   end
 
-  config.vm.provision "shell", inline: <<-OUTER
-    cat > /etc/netplan/00-installer-config.yaml << 'EOF'
-      network:
-        version: 2
-        ethernets:
-          enp0s3:
-            dhcp4: true
-      EOF
-    chmod 600 /etc/netplan/*.yaml
-    netplan apply
-  OUTER
-
 end
