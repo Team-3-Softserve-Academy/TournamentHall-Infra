@@ -1,0 +1,5 @@
+service_port: 80
+consul_client_service_name: web
+
+nginx_listen_port: 80
+nginx_proxy_pass_port: 5000

@@ -4,7 +4,7 @@ ui_config {
   enabled = false
 }
 client_addr = "0.0.0.0"
-bind_addr = "{{ consul_server_private_ip }}"
+bind_addr = "{{ ansible_host }}"
 data_dir = "/opt/consul"
 encrypt = "{{ consul_server_gossip_key }}"
-retry_join = ["{{ consul_server_private_ip }}"]
+retry_join = ["{{ ansible_host }}"]

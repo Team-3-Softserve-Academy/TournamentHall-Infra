@@ -2,57 +2,64 @@
   ansible.builtin.apt:
     name: unzip
     state: present
+    lock_timeout: 300
     update_cache: true
-  
-- name: create consul configuration directory
-  file:
+
+- name: Create consul configuration directory
+  ansible.builtin.file:
     path: "/etc/consul.d/"
     state: directory
+    mode: '0755'
 
-- name: get consul binary
+- name: Get consul binary
   ansible.builtin.get_url:
     url: "https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_linux_amd64.zip"
     dest: /tmp
+    mode: '0644'
 
-- name: unzip consul binary
+- name: Unzip consul binary
   ansible.builtin.unarchive:
     src: /tmp/consul_2.1.0_linux_amd64.zip
     dest: "/usr/bin"
     remote_src: true
     creates: /usr/bin/consul
 
-- name: deploy consul server configuration
+- name: Deploy consul server configuration
   ansible.builtin.template:
-    src: consul_server_config.hcl.j2
+    src: consul_server.hcl.j2
     dest: "/etc/consul.d/server.hcl"
-  notify: 
-  - restart consul
-
-- name: deploy consul systemd service
-  template:
-    src: consul_server_service.j2
-    dest: /etc/systemd/system/consul.service
+    mode: '0600'
   notify:
-    - reload systemd
-    - restart consul
-  
-- name: restart consul
+    - Restart consul
+
+- name: Deploy consul systemd service
+  ansible.builtin.template:
+    src: consul_server.service.j2
+    dest: /etc/systemd/system/consul.service
+    mode: '0644'
+  notify:
+    - Reload systemd
+    - Restart consul
+
+- name: Restart consul
   ansible.builtin.meta: flush_handlers
 
-- name: ensure consul is running
+- name: Ensure consul is running
   ansible.builtin.systemd:
     name: consul
     enabled: true
     state: started
 
-- name: create resolved directory
+- name: Create resolved directory
   ansible.builtin.file:
     path: "/etc/systemd/resolved.conf.d"
     state: directory
+    mode: '0755'
 
-- name: deploy DNS configuration
+- name: Deploy DNS configuration
   ansible.builtin.copy:
     src: consul.conf
     dest: /etc/systemd/resolved.conf.d/consul.conf
-  notify: 
-    - restart resolved
+    mode: '0644'
+  notify:
+    - Restart resolved

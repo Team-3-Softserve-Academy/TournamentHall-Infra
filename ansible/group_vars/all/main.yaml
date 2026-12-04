@@ -1,0 +1,17 @@
+consul_client_gossip_key: "{{ vault_consul_gossip_key }}"
+consul_server_gossip_key: "{{ vault_consul_gossip_key }}"
+
+application_secret_key: "{{ vault_application_secret_key }}"
+application_jwt_secret_key: "{{ vault_application_jwt_secret_key }}"
+
+consul_client_server_private_ip: 192.168.56.254
+
+postgres_app_db: tournament_hall
+postgres_listen_port: 5432
+postgres_app_db_user: nobleman
+postgres_app_db_password: "{{ vault_database_password }}"
+
+application_db_name: "{{ postgres_app_db }}"
+application_db_port: "{{ postgres_listen_port }}"
+application_db_user: "{{ postgres_app_db_user }}"
+application_db_password: "{{ postgres_app_db_password }}"
