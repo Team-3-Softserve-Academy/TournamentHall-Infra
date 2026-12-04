@@ -1,0 +1,11 @@
+service_port: 5000
+consul_client_service_name: application
+
+application_name: tournament_hall
+application_version: main
+application_repository: https://github.com/Team-3-Softserve-Academy/TournamentHall
+
+application_directory: "/opt/{{ application_name }}"
+application_user: nobleman
+
+application_db_host: database.service.consul

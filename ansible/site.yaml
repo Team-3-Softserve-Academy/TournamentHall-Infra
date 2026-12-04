@@ -1,40 +1,32 @@
-- name: setup jenkins server
+- name: Setup jenkins server
   become: true
   hosts: jenkins
   roles:
-    - jenkins    
+    - jenkins
 
-- name: setup consul server
+- name: Setup consul server
   become: true
   hosts: consul
   roles:
-      - consul_server
+    - consul_server
 
-- name: setup nginx server
+- name: Setup nginx server
   become: true
   hosts: web
   roles:
-    - role: consul_client
-      vars:
-        consul_client_service_name: nginx
+    - consul_client
     - nginx
 
-- name: setup database server
+- name: Setup database server
   become: true
   hosts: database
   roles:
-    - role: consul_client
-      vars:
-        consul_client_service_name: database
+    - consul_client
     - postgres
-  
-- name: setup application servers
+
+- name: Setup application servers
   become: true
   hosts: application
   roles:
-    - role: consul_client
-      vars:
-        consul_client_service_name: application
-    - role: application
-      vars:
-        application_db_host: database.service.consul
+    - consul_client
+    - application

@@ -1,22 +1,22 @@
-- name: install nginx
+- name: Install nginx
   ansible.builtin.apt:
     name: nginx
     state: present
+    lock_timeout: 300
     update_cache: true
 
-- name: deploy nginx configuration
+- name: Deploy nginx configuration
   ansible.builtin.template:
-    src: nginx_conf.j2
+    src: nginx.conf.j2
     dest: /etc/nginx/sites-available/default
     owner: root
     group: root
     mode: '0644'
   notify:
-   - restart nginx
+    - Restart nginx
 
-- name: ensure nginx is running
+- name: Ensure nginx is running
   ansible.builtin.systemd:
     name: nginx
     state: started
-    enabled: yes
-
+    enabled: true

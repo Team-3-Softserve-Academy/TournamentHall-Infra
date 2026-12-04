@@ -4,7 +4,7 @@ server {
     resolver 127.0.0.1:8600 valid=10s ipv6=off;
 
     location / {
-        set $backend application.service.consul:{{ nginx_forward_port }};
+        set $backend application.service.consul:{{ nginx_proxy_pass_port }};
         proxy_pass http://$backend;
 
         proxy_set_header Host              $host;
