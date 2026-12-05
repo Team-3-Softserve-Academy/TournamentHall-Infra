@@ -23,7 +23,7 @@ source "virtualbox-iso" "base-image" {
     ["modifyvm", "{{.Name}}", "--cpus", "2"],
     ["modifyvm", "{{.Name}}", "--vram", "32"],
   ]
-  http_directory = "packer/http/golden-image"
+  http_directory = "packer/vagrant/http/golden-image"
   boot_command = [
     "c",
     "linux /casper/vmlinuz --- autoinstall ds='nocloud-net;seedfrom=http://{{.HTTPIP}}:{{.HTTPPort}}/'<enter><wait>",
