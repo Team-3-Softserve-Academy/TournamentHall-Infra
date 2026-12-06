@@ -1,10 +1,9 @@
 plugin: amazon.aws.aws_ec2
 
 regions:
-- us-east-1
-
+- eu-north-1
 keyed_groups:
-- key: ec2_tags.Role
+- key: tags.Role
   separator: ""
 
 filters:
@@ -15,6 +14,6 @@ filters:
     - application
 
 compose:
-  ansible_host: private_ip_address
+  # ansible_host: private_ip_address
   # use this for local tests
-  # ansible_host: public_ip_address
+  ansible_host: public_ip_address
